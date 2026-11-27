@@ -8,7 +8,7 @@ from cli import build_parser
 
 MAX_ABS = 10_000
 MAX_COUNT = 20
-
+print("hello")
 
 def read_values(path):
     """Читает числа из файла либо из стандартного ввода и проверяет их."""
