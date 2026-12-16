@@ -1,0 +1,20 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "ЛР3 · сортировка small.txt",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/mathtool.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "args": [
+        "sort",
+        "-m",
+        "bubble",
+        "-i",
+        "small.txt"
+      ]
+    }
+  ]
+}
