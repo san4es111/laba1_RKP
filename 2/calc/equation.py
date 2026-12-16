@@ -25,3 +25,24 @@ def solve(a, b, c):
     if discriminant == 0:
         return "квадратное", discriminant, [-b / (2 * a)]
     return "квадратное", discriminant, []
+
+def solve_4(a,b,c):
+    r1 = 0
+    r2 = 0
+    n= 0
+    while n <= 2:
+        for i in range(-2000,2000,1):
+            i = i/1000
+            if -0.01 < a*i**4 + b*i** 2 + c < 0.01:
+                if n == 0:
+                    r1= i
+                    n += 1
+                else: 
+                    r2 = i
+                    n += 1
+    return r1, r2
+
+
+if __name__ =="__main__":
+    a,b = solve_4(-1, 2, 1)
+    print(a, b)
