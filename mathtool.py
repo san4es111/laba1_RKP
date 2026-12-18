@@ -4,7 +4,7 @@ import math
 import sys
 import time
 
-from calc import arrays, sorting
+from calc import arrays, selection, sorting
 from calc import equation, integration, series, stats
 from cli import build_parser
 
@@ -214,11 +214,30 @@ def handle_search(args):
     if index is None:
         print(f"Значение {args.value} не найдено.", file=sys.stderr)
         return 1
-    print(f"Значение {args.value} имеет элемент с индексом {index + 1}.")
+    print(f"Значение {args.value} имеет элемент с индексом {index}.")
+    return 0
+
+
+def handle_select(args):
+    """Читает массив и выводит значение порядковой статистики."""
+    values = read_array(args.input)
+    result = selection.statistic(values, args.rank, args.seed)
+    print(f"Значение порядковой статистики: {result}")
+    return 0
+
+
+def handle_shuffle(args):
+    """Перемешивает исходный массив и выводит его в нужном формате."""
+    values = read_array(args.input)
+    arrays.shuffle(values, args.seed)
+    write_array(values, args.output)
+    print("Массив перемешан.")
     return 0
 
 
 HANDLERS = {
+    "select": handle_select,
+    "shuffle": handle_shuffle,
     "search": handle_search,
     "sort": handle_sort,
     "fill": handle_fill,

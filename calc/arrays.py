@@ -1,8 +1,9 @@
 """Генерация, проверка и поиск элементов целочисленного массива."""
 import random
 
-MIN_VALUE = -100
-MAX_VALUE = 100
+MAX_VALUE = 1_000_000
+MIN_VALUE = MAX_VALUE*(-1)
+
 MAX_COUNT = 1_000_000
 MAX_SEARCH = 1000
 
@@ -35,3 +36,11 @@ def binary_search(values, target):
         else:
             right = middle - 1
     return None
+
+
+def shuffle(values, seed=None):
+    """Перемешивает список на месте алгоритмом Фишера–Йетса."""
+    rng = random.Random(seed)
+    for index in range(len(values) - 1, 0, -1):
+        other = rng.randint(0, index)
+        values[index], values[other] = values[other], values[index]
